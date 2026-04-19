@@ -128,7 +128,7 @@ export function FileTree() {
 
   const { data: treeItems, isLoading, error } = trpc.ado.tree.useQuery(
     {
-      project: state.project || "EnterpriseData",
+      project: state.project || import.meta.env.VITE_ADO_PROJECT || "",
       repoId: state.repoId,
       branch: state.branch,
     },
@@ -153,7 +153,7 @@ export function FileTree() {
       const files = event.target.files;
       if (!files) return;
 
-      const project = state.project || "EnterpriseData";
+      const project = state.project || import.meta.env.VITE_ADO_PROJECT || "";
 
       Array.from(files).forEach((file) => {
         const reader = new FileReader();
@@ -282,7 +282,7 @@ export function FileTree() {
                 key={node.path}
                 node={node}
                 depth={0}
-                project={state.project || "EnterpriseData"}
+                project={state.project || import.meta.env.VITE_ADO_PROJECT || ""}
                 repoId={state.repoId}
                 branch={state.branch}
               />

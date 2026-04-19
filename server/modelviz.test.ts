@@ -154,11 +154,14 @@ function createPublicContext(): TrpcContext {
   };
 }
 
+// Integration tests — require AZURE_DEVOPS_PAT, AZURE_DEVOPS_ORG, AZURE_DEVOPS_PROJECT env vars
+const TEST_PROJECT = process.env.AZURE_DEVOPS_PROJECT ?? "";
+
 describe("ado.repos", () => {
   it("returns a list of repos from Azure DevOps", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
-    const repos = await caller.ado.repos({ project: "EnterpriseData" });
+    const repos = await caller.ado.repos({ project: TEST_PROJECT });
     expect(Array.isArray(repos)).toBe(true);
     expect(repos.length).toBeGreaterThan(0);
     expect(repos[0]).toHaveProperty("id");
@@ -171,11 +174,10 @@ describe("ado.branches", () => {
   it("returns branches for a repo", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
-    // First get a repo
-    const repos = await caller.ado.repos({ project: "EnterpriseData" });
+    const repos = await caller.ado.repos({ project: TEST_PROJECT });
     const repo = repos[0];
     const branches = await caller.ado.branches({
-      project: "EnterpriseData",
+      project: TEST_PROJECT,
       repoId: repo.id,
     });
     expect(Array.isArray(branches)).toBe(true);
@@ -188,10 +190,10 @@ describe("ado.tree", () => {
   it("returns tree items for a repo/branch", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
-    const repos = await caller.ado.repos({ project: "EnterpriseData" });
+    const repos = await caller.ado.repos({ project: TEST_PROJECT });
     const repo = repos[0];
     const tree = await caller.ado.tree({
-      project: "EnterpriseData",
+      project: TEST_PROJECT,
       repoId: repo.id,
       branch: repo.defaultBranch,
     });
@@ -206,11 +208,10 @@ describe("ado.fileContent", () => {
   it("returns file content for a known file", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
-    const repos = await caller.ado.repos({ project: "EnterpriseData" });
-    // Find a repo that has a .platform file
+    const repos = await caller.ado.repos({ project: TEST_PROJECT });
     const repo = repos[0];
     const tree = await caller.ado.tree({
-      project: "EnterpriseData",
+      project: TEST_PROJECT,
       repoId: repo.id,
       branch: repo.defaultBranch,
     });
@@ -219,7 +220,7 @@ describe("ado.fileContent", () => {
     );
     if (platformFile) {
       const content = await caller.ado.fileContent({
-        project: "EnterpriseData",
+        project: TEST_PROJECT,
         repoId: repo.id,
         branch: repo.defaultBranch,
         path: platformFile.relativePath,

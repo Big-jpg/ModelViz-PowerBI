@@ -15,7 +15,7 @@ export function EditorPanel() {
   const [isModified, setIsModified] = useState(false);
   const editorRef = useRef<any>(null);
 
-  const project = state.project || "EnterpriseData";
+  const project = state.project || import.meta.env.VITE_ADO_PROJECT || "";
 
   // Fetch file content when a file is selected
   const {

@@ -9,8 +9,8 @@ import { useMemo } from "react";
 export function Header() {
   const { state, dispatch } = useAppState();
 
-  // Default project from env
-  const defaultProject = "EnterpriseData";
+  // Default project — set VITE_ADO_PROJECT in your .env to override
+  const defaultProject = import.meta.env.VITE_ADO_PROJECT ?? "";
   const project = state.project || defaultProject;
 
   // Fetch repos

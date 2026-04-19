@@ -33,7 +33,7 @@ export function StagingPanel() {
   const [diffChange, setDiffChange] = useState<StagedChange | null>(null);
   const [showCommitConfirm, setShowCommitConfirm] = useState(false);
 
-  const project = state.project || "EnterpriseData";
+  const project = state.project || import.meta.env.VITE_ADO_PROJECT || "";
   const utils = trpc.useUtils();
 
   const pushMutation = trpc.ado.push.useMutation({
