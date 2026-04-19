@@ -1,0 +1,25 @@
+# ModelViz TODO
+
+- [x] Dark theme with IDE-inspired styling (JetBrains Mono font, dark slate palette)
+- [x] Server-side Azure DevOps API proxy (PAT stored as env var, never exposed to browser)
+- [x] tRPC router: list repos endpoint
+- [x] tRPC router: list branches endpoint
+- [x] tRPC router: get file tree endpoint
+- [x] tRPC router: get file content endpoint
+- [x] tRPC router: push changes (batch commit) endpoint
+- [x] Frontend: repo and branch selector dropdowns
+- [x] Frontend: file tree with friendly PBIR names (page displayName, visual type)
+- [x] Frontend: Monaco editor for viewing/editing JSON files
+- [x] Frontend: file upload mapped to correct GUID paths
+- [x] Frontend: staging area for multiple file changes
+- [x] Frontend: diff view before committing
+- [x] Frontend: single commit push via Azure DevOps Git Push API
+- [x] PAT configurable via environment variable
+- [x] Deploy with public URL
+- [x] Fix: tree panel scrollbar — add overflow-y: auto so all assets are reachable
+- [x] Improve: rich visual labels in tree — extract title from vcObjects.title, first field projection, or Y-axis measure name; fall back to GUID prefix
+- [x] Fix: upload mapping sets originalContent to empty string — fetch original before staging
+- [x] Test: vitest unit tests for PBIR tree building (friendly names from page.json/visual.json)
+- [x] Test: vitest unit tests for Azure DevOps API (repos, branches, tree, fileContent)
+- [x] Test: browser end-to-end edit → stage → diff → commit flow
+- [x] Clean up unused files (browser_test_notes.txt, api_findings.txt, ideas.md)
